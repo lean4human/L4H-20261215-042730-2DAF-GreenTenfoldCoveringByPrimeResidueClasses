@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "b74a45e6b246d96d9f75c9b74431258569e241ff9cf45690b256fba50bdd10c8",
-      "source": {
-        "revision": "491caec50825ea2dd06fee295350eb2cfe1cd62d",
-        "path": "README.md",
-        "sha256": "96496dcc86010c7bf22b9e03d411707a611e7858350f1da56c55f628f33b00c1",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Ben Green, 100 Open Problems, Section 6, Problem 45, printed page 23. The positive interval and sufficiently large interpretation follow the identification in Erdős Problems 689.",
-        "prior_credit": "Ben Green writes the tenfold version explicitly and cites Paul Erdős’s 1980 survey. Erdős’s 1979 paper includes the variable-multiplicity question."
-      },
       "reading": {
         "en": {
           "statement": "Is there a threshold $N_0$ such that, for every $n\\ge N_0$, the residue classes can be chosen so that every integer $x$ with $1\\le x\\le n$ satisfies $x\\equiv a_p\\pmod p$ for at least $10$ distinct primes $2\\le p\\le n$?",
@@ -35,7 +23,43 @@
           "title": "Green 第 45 题的素数模剩余类十重覆盖问题",
           "value": "单独固定十重目标，使 Green 第 45 题可以独立接受完整证明或反例。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "两组 Finset.Icc 均含两端。n = 0 的空区间可通过提高阈值排除。Er80 的正区间读法在整数切点 t 覆盖至 t−1，当允许取实切点 n+½ 时，严格上界版本对应同一批素数和同一个闭整数区间。",
+        "correspondence": {
+          "conclusion": "存在阈值，使阈值以上每个 n 都有一套共同的类选择，每个覆盖点至少匹配十个不同素数。",
+          "correspondence": "阈值存在、对 n 全称、函数存在、对区间点全称、有限集基数至少十，按原读法的顺序逐项对应。Lean 自然数阈值允许零，可统一提高至一。",
+          "definitions": "每个素数可用一个自然数代表元表示所选类。自然数模同余等价于类成员关系，有限集的基数按素数去重。",
+          "hypotheses": "n 是充分大的正整数。允许的素数满足二至 n 的闭区间，覆盖点是从一至 n 的全部整数。",
+          "reviewer": "site-review-Dvls7BSw1nL5V96Lyi5UbRBJdpBiSCcsHwPvg7rAtc0",
+          "scope": "收录的是 Green 明确提出的十重版本。Er80 的同一数学问题族采用严格上界，另外询问最优重数趋于无穷。固定的 #689 形式化和所链接证明声明的下界为二。",
+          "source_statement": "Green《100 Open Problems》印本第 23 页第 45 题给出每素数一类与至少十重。该题评注引 Er80 第 6 节第 6 题，2025 年更新指向 Bloom 第 689 题。Bloom 明说充分大，并将 Green 版本识别为把二改成十。"
+        },
+        "dependencies": "数学对象由 Mathlib 的自然数、素数、模同余和有限集给出。固定目标独立于 Formal Conjectures 的两重声明。审核比较源文本和论域。",
+        "domains": "n 与阈值可以取自然数。覆盖点在一至 n 内，模数是二至 n 内的素数。函数在其他输入上的值可随意延拓。",
+        "evidence": {
+          "audit_sha256": "aaa022574594bf690211b86cdbe37b73d4954f1962c94910e7ce9fb514cec7b4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8e86fd87578f154a3f8c295912f7b87d411d7d62ba6d03649a1e1de1a266cc25"
+        },
+        "nonvacuity": "任意有限阈值以上都有非空区间。否证目标需要任意大的失败规模，并且在每个这样的规模下，每套选择均有覆盖不足十次的点。",
+        "preparer": "site-publication-491caec50825ea2dd06fee295350eb2cfe1cd62d",
+        "reviewer": "site-review-Dvls7BSw1nL5V96Lyi5UbRBJdpBiSCcsHwPvg7rAtc0",
+        "source_sha256": "96496dcc86010c7bf22b9e03d411707a611e7858350f1da56c55f628f33b00c1",
+        "target_digest": "b74a45e6b246d96d9f75c9b74431258569e241ff9cf45690b256fba50bdd10c8"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Ben Green, 100 Open Problems, Section 6, Problem 45, printed page 23. The positive interval and sufficiently large interpretation follow the identification in Erdős Problems 689.",
+        "path": "README.md",
+        "prior_credit": "Ben Green writes the tenfold version explicitly and cites Paul Erdős’s 1980 survey. Erdős’s 1979 paper includes the variable-multiplicity question.",
+        "revision": "491caec50825ea2dd06fee295350eb2cfe1cd62d",
+        "sha256": "96496dcc86010c7bf22b9e03d411707a611e7858350f1da56c55f628f33b00c1"
+      },
+      "state": "ready",
+      "target_digest": "b74a45e6b246d96d9f75c9b74431258569e241ff9cf45690b256fba50bdd10c8"
     }
   }
 }

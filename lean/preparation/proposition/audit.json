@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "阈值处允许 n = N。n = 0 的空区间可由提高阈值排除，故两种 n 定义域给出等价的最终性。",
+      "clause": "eventual-quantifier",
+      "conclusion": "每个足够大的 n 各自得到一套同余类，随后用同一套类同时覆盖该区间的所有目标。",
+      "definitions": "Lean 的 N 对应题面的 N₀，n 是整数区间的上端点，也是素数上界。",
+      "dependencies": "使用自然数上的存在、全称量词和序关系。固定的 #689 重述为充分大解释提供文献依据。",
+      "hypotheses": "N ≤ n 对应 n ≥ N₀。题面要求 n 为正，在 Lean 中可把任一有效阈值提高至至少一。",
+      "nonvacuity": "每个有限阈值以上都有任意大的正整数 n。一个小尺寸失败无法否证整个问题。",
+      "quantifiers": "先存在自然数阈值 N，再对每个不小于 N 的自然数 n 存在该 n 的整个剩余类选择。",
+      "scope_and_credit": "Green 第 45 题未明写外层阈值。Er80 明写最终性，Bloom 第 689 题明确重述并对应十重版本。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "p = 2 和 p = n 在满足素数条件时均纳入。零、一和合数均无计数资格。",
+      "clause": "one-class-per-prime",
+      "conclusion": "每个合格素数恰有一个指定类，此类用于测试该 n 的所有覆盖点。",
+      "definitions": "函数值 c p 是第 p 个模数的一个自然数代表元。选余数类等价于选任意代表元。",
+      "dependencies": "依赖 Mathlib 的 Nat.Prime、Finset.Icc、Finset.filter 和自然数模同余。",
+      "hypotheses": "待覆盖条件只读取闭区间二至 n 内通过 p.Prime 筛选的索引，其他函数值可以任意填充。",
+      "nonvacuity": "即使存在许多函数 c，每个素数仍只能取一个函数值。满足所有点所需的是同一个 c。",
+      "quantifiers": "对每个合格的 n 一次选取函数 c。c 的存在量词位于覆盖点 x 的全称量词之前。",
+      "scope_and_credit": "这一选择结构逐项对应 Green 的 one for each prime，亦见 Erdős 1979 与 Er80 式 (7)。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "x = 1 和 x = n 均在范围内，x = 0 和负整数均在范围外。Er80 式 (7) 用严格上界。",
+      "clause": "positive-closed-interval",
+      "conclusion": "区间内的两端和全部中间点都必须各自达到所要求的覆盖次数。",
+      "definitions": "Finset.Icc 1 n 是自然数闭区间，连续列出一至 n，在 n 为正时含恰好 n 个点。",
+      "dependencies": "区间端点按 Finset.Icc 的含端点语义处理。Erdős 1979 的印本和 Bloom 第 689 题明确给出正区间。",
+      "hypotheses": "自然数类型和区间成员条件一同落实题面的整数 x 及下界一、上界 n。",
+      "nonvacuity": "对任一正整数 n，区间含点一且含右端点 n。可将阈值提高至一以排除空区间。",
+      "quantifiers": "对已选定的同一函数 c，覆盖条件逐个应用于闭区间一至 n 中的每个自然数 x。",
+      "scope_and_credit": "Green 正文前言约定 [N] 为从一到 N。第 45 题的简写由第 689 题的闭区间重述消歧。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "类允许零代表元。即使代表元比 p 大，也归入同一余数类，计数语义保持一致。",
+      "clause": "modular-membership",
+      "conclusion": "通过同余测试恰表示 x 属于该 p 的所选剩余类，因而该 p 可以计入 x 的覆盖次数。",
+      "definitions": "自然数同余表示两数模 p 的余数相等。题面 x 与 aₚ 的顺序和 Lean 中相反，利用对称性等价。",
+      "dependencies": "使用 Mathlib 的 Nat.ModEq 及其按余数定义的对称性。此处读取固定目标的源文本。",
+      "hypotheses": "模数 p 由素数筛选且不小于二。若用标准代表元，c p 可直接换成模 p 的余数。",
+      "nonvacuity": "对正模数，同余条件由实际余数决定。不同覆盖点可以共享同一个素数的指定类。",
+      "quantifiers": "对每个目标 x 以及候选素数 p 检查同余，始终使用对该 n 先选出的 c p。",
+      "scope_and_credit": "Green 与 Erdős 都以同余类表述覆盖，Lean 形式仅通过自然数代表元展开类成员关系。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "恰有十个匹配素数即达标。正整数 n 的可用素数少于十个时，任何选择都无法达标。",
+      "clause": "ten-distinct-primes",
+      "conclusion": "所问为至少十重，因此同一选择实现十一重或更多时也满足该目标。",
+      "definitions": "Finset 本身去重，filter 同时保留素数条件和同余条件，card 是满足两个条件的不同 p 的数量。",
+      "dependencies": "Mathlib 的 Finset.filter 与 card 提供计数。这里没有调用两重形式化的声明或证明。",
+      "hypotheses": "仅 p 处于闭区间二至 n 且 p.Prime 并满足同余时，才会计入目标 x 的覆盖次数。",
+      "nonvacuity": "有限素数集合上的基数给出实质约束。在正区间内，单个未达十重的点就使该选择失败。",
+      "quantifiers": "对每个 x 分别数出满足条件的素数，要求该数至少为十。不同的 x 可以由不同的素数子集覆盖。",
+      "scope_and_credit": "十是 Green 印本明确指定的重数。Er80 的趋于无穷量词更强，固定的两重声明只覆盖重数二。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8e86fd87578f154a3f8c295912f7b87d411d7d62ba6d03649a1e1de1a266cc25",
+  "repository": "lean4human/L4H-20261215-042730-2DAF-GreenTenfoldCoveringByPrimeResidueClasses",
+  "reviewer_operation": "site-review-Dvls7BSw1nL5V96Lyi5UbRBJdpBiSCcsHwPvg7rAtc0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Green 印本第 23 页写的是 one for each prime p ≤ N 与 every integer ≤ N lies in at least 10 of them。正整数下界和充分大量词属于由相邻筛法语境和明确引文确定的读法。Green 前言定义 [N] 为一至 N，Erdős 1979 印本第 79 页明确为 1 ≤ x ≤ n、2 ≤ p ≤ n，并问至少二或 r。Green 的 2025 年更新所连 Bloom 第 689 题明确写充分大、闭区间及十重版本的对应关系。Er80 印本第 108 页第 6 题式 (7) 对素数采用 p ≤ x，对被覆盖整数采用 n < x，原页称无法证明最终 f(x) ≥ 2，并询问 f(x) 是否趋于无穷。冻结问法的肯定答案正是所登记的闭区间十重命题，否定答案正是对每个阈值都可找到不小于该阈值的失败规模。其真假无需给出最优重数或确定其他重数。",
+  "source_digest": "96496dcc86010c7bf22b9e03d411707a611e7858350f1da56c55f628f33b00c1",
+  "target_id": "proposition"
+}
