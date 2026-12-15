@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-042730-2DAF-GreenTenfoldCoveringByPrimeResidueClasses",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "b74a45e6b246d96d9f75c9b74431258569e241ff9cf45690b256fba50bdd10c8",
+      "source": {
+        "revision": "e42cfe23c4027dc72199ba02edfb3101a7317dea",
+        "path": "README.md",
+        "sha256": "47120f53f41746d0f4fcefd5a64c5a7323e1b0f6b1b9322f01ddd421120d282c",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Ben Green, 100 Open Problems, Section 6, Problem 45, printed page 23. The positive interval and sufficiently large interpretation follow the identification in Erdős Problems 689.",
+        "prior_credit": "Ben Green writes the tenfold version explicitly and cites Paul Erdős’s 1980 survey. Erdős’s 1979 paper includes the variable-multiplicity question."
+      },
+      "reading": {
+        "en": {
+          "statement": "Is there a threshold $N_0$ such that, for every $n\\ge N_0$, the residue classes can be chosen so that every integer $x$ with $1\\le x\\le n$ satisfies $x\\equiv a_p\\pmod p$ for at least $10$ distinct primes $2\\le p\\le n$?",
+          "title": "Green’s Problem 45 on tenfold covering by prime residue classes",
+          "value": "A tenfold target makes it possible to verify an answer to Green’s stated multiplicity on its own, including before the general question is settled."
+        },
+        "zh": {
+          "statement": "是否存在阈值 $N_0$，使得对每个 $n\\ge N_0$ 都能选取这些剩余类，并使每个满足 $1\\le x\\le n$ 的整数 $x$ 都对至少 $10$ 个满足 $2\\le p\\le n$ 的不同素数满足 $x\\equiv a_p\\pmod p$？",
+          "title": "Green 第 45 题的素数模剩余类十重覆盖问题",
+          "value": "单独固定十重目标，使 Green 第 45 题可以独立接受完整证明或反例。"
+        }
+      }
+    }
+  }
 }
