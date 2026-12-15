@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is there a threshold $N_0$ such that, for every $n\\ge N_0$, the residue classes can be chosen",
+      "id": "eventual-quantifier",
+      "lean_fragment": "∃ N : ℕ, ∀ n : ℕ, N ≤ n → ∃ c : ℕ → ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each prime $p$ with $2\\le p\\le n$, choose one residue class $a_p\\bmod p$.",
+      "id": "one-class-per-prime",
+      "lean_fragment": "∃ c : ℕ → ℕ,\n  ∀ x ∈ Finset.Icc 1 n,\n    10 ≤ ((Finset.Icc 2 n).filter (fun p => p.Prime ∧ c p ≡ x [MOD p])).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "要覆盖的整数区间为 $\\{1,\\ldots,n\\}$。",
+      "id": "positive-closed-interval",
+      "lean_fragment": "∀ x ∈ Finset.Icc 1 n,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$x\\equiv a_p\\pmod p$",
+      "id": "modular-membership",
+      "lean_fragment": "c p ≡ x [MOD p]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for at least $10$ distinct primes $2\\le p\\le n$",
+      "id": "ten-distinct-primes",
+      "lean_fragment": "10 ≤ ((Finset.Icc 2 n).filter (fun p => p.Prime ∧ c p ≡ x [MOD p])).card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-491caec50825ea2dd06fee295350eb2cfe1cd62d",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition asks for a threshold and a fresh choice of one class per prime for each interval above it. It allows a proof or a disproof of eventual tenfold coverage as a standalone answer.",
+      "credit": "Paul Erdős posed the twofold and variable-multiplicity questions in 1979 and discussed the optimum over a strict interval in 1980. Ben Green explicitly set the multiplicity to ten. Thomas F. Bloom’s Erdős Problems 689 identifies the tenfold variant and supplies the eventual positive-interval reading.",
+      "motivation": "Green’s Problem 45 asks whether each point of a sufficiently large initial interval can be covered by ten or more selected prime residue classes.",
+      "statement": "Is there a threshold $N_0$ such that, for every $n\\ge N_0$, the residue classes can be chosen so that every integer $x$ with $1\\le x\\le n$ satisfies $x\\equiv a_p\\pmod p$ for at least $10$ distinct primes $2\\le p\\le n$?",
+      "title": "Green’s Problem 45 on tenfold covering by prime residue classes"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题要求从某个阈值起，对每个区间各选一套剩余类，逐点计算相异素数的覆盖次数。证明或否证该命题即可回答十重版本。",
+      "credit": "Paul Erdős 在 1979 年提出两重与一般重数的问题，1980 年用严格上界写出极值版本。Ben Green 明确指定十重。Thomas F. Bloom 的 Erdős Problems 第 689 题给出充分大正整数闭区间的重述，并指认十重版本。",
+      "motivation": "Green 第 45 题询问，能否对每个充分大的初始整数区间选取素数模剩余类，使区间内每个整数都被覆盖至少十次。",
+      "statement": "是否存在阈值 $N_0$，使得对每个 $n\\ge N_0$ 都能选取这些剩余类，并使每个满足 $1\\le x\\le n$ 的整数 $x$ 都对至少 $10$ 个满足 $2\\le p\\le n$ 的不同素数满足 $x\\equiv a_p\\pmod p$？",
+      "title": "Green 第 45 题的素数模剩余类十重覆盖问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-042730-2DAF-GreenTenfoldCoveringByPrimeResidueClasses",
+  "review_scope": {
+    "boundary_cases": "两组 Finset.Icc 均含两端。n = 0 的空区间可通过提高阈值排除。Er80 的正区间读法在整数切点 t 覆盖至 t−1，当允许取实切点 n+½ 时，严格上界版本对应同一批素数和同一个闭整数区间。",
+    "correspondence": {
+      "conclusion": "存在阈值，使阈值以上每个 n 都有一套共同的类选择，每个覆盖点至少匹配十个不同素数。",
+      "correspondence": "阈值存在、对 n 全称、函数存在、对区间点全称、有限集基数至少十，按原读法的顺序逐项对应。Lean 自然数阈值允许零，可统一提高至一。",
+      "definitions": "每个素数可用一个自然数代表元表示所选类。自然数模同余等价于类成员关系，有限集的基数按素数去重。",
+      "hypotheses": "n 是充分大的正整数。允许的素数满足二至 n 的闭区间，覆盖点是从一至 n 的全部整数。",
+      "reviewer": "site-review-Dvls7BSw1nL5V96Lyi5UbRBJdpBiSCcsHwPvg7rAtc0",
+      "scope": "收录的是 Green 明确提出的十重版本。Er80 的同一数学问题族采用严格上界，另外询问最优重数趋于无穷。固定的 #689 形式化和所链接证明声明的下界为二。",
+      "source_statement": "Green《100 Open Problems》印本第 23 页第 45 题给出每素数一类与至少十重。该题评注引 Er80 第 6 节第 6 题，2025 年更新指向 Bloom 第 689 题。Bloom 明说充分大，并将 Green 版本识别为把二改成十。"
+    },
+    "dependencies": "数学对象由 Mathlib 的自然数、素数、模同余和有限集给出。固定目标独立于 Formal Conjectures 的两重声明。审核比较源文本和论域。",
+    "domains": "n 与阈值可以取自然数。覆盖点在一至 n 内，模数是二至 n 内的素数。函数在其他输入上的值可随意延拓。",
+    "nonvacuity": "任意有限阈值以上都有非空区间。否证目标需要任意大的失败规模，并且在每个这样的规模下，每套选择均有覆盖不足十次的点。",
+    "preparer": "site-publication-491caec50825ea2dd06fee295350eb2cfe1cd62d",
+    "reviewer": "site-review-Dvls7BSw1nL5V96Lyi5UbRBJdpBiSCcsHwPvg7rAtc0",
+    "source_sha256": "96496dcc86010c7bf22b9e03d411707a611e7858350f1da56c55f628f33b00c1",
+    "target_digest": "b74a45e6b246d96d9f75c9b74431258569e241ff9cf45690b256fba50bdd10c8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Ben Green, 100 Open Problems, Section 6, Problem 45, printed page 23. The positive interval and sufficiently large interpretation follow the identification in Erdős Problems 689.",
+    "path": "README.md",
+    "prior_credit": "Ben Green writes the tenfold version explicitly and cites Paul Erdős’s 1980 survey. Erdős’s 1979 paper includes the variable-multiplicity question.",
+    "revision": "491caec50825ea2dd06fee295350eb2cfe1cd62d",
+    "sha256": "96496dcc86010c7bf22b9e03d411707a611e7858350f1da56c55f628f33b00c1"
+  },
+  "source_digest": "96496dcc86010c7bf22b9e03d411707a611e7858350f1da56c55f628f33b00c1",
+  "sources": {
+    "README.md": {
+      "sha256": "96496dcc86010c7bf22b9e03d411707a611e7858350f1da56c55f628f33b00c1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∃ N : ℕ, ∀ n : ℕ, N ≤ n → ∃ c : ℕ → ℕ,\n  ∀ x ∈ Finset.Icc 1 n,\n    10 ≤ ((Finset.Icc 2 n).filter (fun p => p.Prime ∧ c p ≡ x [MOD p])).card\n)\n",
+    "state": "preparing",
+    "target_digest": "b74a45e6b246d96d9f75c9b74431258569e241ff9cf45690b256fba50bdd10c8"
+  },
+  "target_id": "proposition"
+}
